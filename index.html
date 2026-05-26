@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12091f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BE BETTER">
+    <title>BE BETTER</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles.css?v=12">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <span class="barbell"></span>
+            <strong>BB</strong>
+          </div>
+          <div>
+            <strong>BE BETTER</strong>
+            <span>Track the work. Build the body.</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard">Dashboard</button>
+          <button class="nav-item" data-page="workouts">Workouts</button>
+          <button class="nav-item" data-page="workout-lag">Workout Lag</button>
+          <button class="nav-item" data-page="results">Results</button>
+          <button class="nav-item" data-page="milestones">Milestones</button>
+          <button class="nav-item" data-page="settings">Settings</button>
+        </nav>
+      </aside>
+
+      <div class="mobile-topbar">
+        <button class="icon-button" id="menuToggle" aria-label="Open menu">Menu</button>
+        <span>BE BETTER</span>
+      </div>
+
+      <main class="main-content">
+        <header class="app-header">
+          <div class="logo-lockup">
+            <div class="hero-mark" aria-hidden="true">
+              <span class="barbell"></span>
+              <strong>BB</strong>
+            </div>
+            <div>
+              <p class="eyebrow">Purple workout tracker</p>
+              <h1>BE BETTER</h1>
+              <span>Track the work. Build the body.</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="account-strip" id="accountLevelStrip"></section>
+
+        <section class="page active" id="dashboard">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2>Daily workout command center</h2>
+            </div>
+            <div class="page-actions">
+              <div id="dashboardStreakMini" class="mini-streak"></div>
+              <button class="primary-button" id="saveDashboardBtn">Save Today</button>
+            </div>
+          </div>
+
+          <div class="command-grid">
+            <article class="panel today-card">
+              <div class="panel-title">
+                <h3>Today's Workout</h3>
+                <button class="text-button" id="openTodayPlanBtn">Open Plan</button>
+              </div>
+              <div id="todayWorkoutSummary"></div>
+            </article>
+
+            <article class="panel next-card">
+              <div class="panel-title">
+                <h3>Next Workout</h3>
+              </div>
+              <div id="nextWorkoutSummary"></div>
+            </article>
+            <article class="panel crystal-preview-card">
+              <div class="panel-title">
+                <h3>Crystal Progress</h3>
+                <button class="text-button" data-jump="milestones">View Milestones</button>
+              </div>
+              <div id="dashboardCrystalPreview"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Weekly Training Split</h3>
+              <span class="muted">Open the exact plan you need.</span>
+            </div>
+            <div id="weeklySplit" class="split-grid"></div>
+          </article>
+
+          <article class="panel dashboard-workout-panel">
+            <div class="panel-title">
+              <div>
+                <h3 id="dashboardWorkoutTitle">Today's Workout</h3>
+                <span id="dashboardWorkoutSubtitle" class="muted"></span>
+              </div>
+              <button class="primary-button" id="saveDashboardExercisesBtn">Save Workout Updates</button>
+            </div>
+            <div id="dashboardWorkoutExercises" class="workout-plan-area"></div>
+          </article>
+        </section>
+
+        <section class="page" id="workouts">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Workouts</p>
+              <h2>Current workout plans</h2>
+            </div>
+            <button class="primary-button" id="saveWorkoutPlanBtn">Save Changes</button>
+          </div>
+          <div class="sub-tabs" id="workoutTabs"></div>
+          <div id="workoutPlanArea" class="workout-plan-area"></div>
+        </section>
+
+        <section class="page" id="workout-lag">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Workout Lag</p>
+              <h2>Exercise history and progress</h2>
+            </div>
+            <button class="primary-button" data-jump="workouts">Update Workout</button>
+          </div>
+          <div class="filter-row" id="logFilters"></div>
+          <div class="lag-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Change History</h3>
+                <span class="muted">Improvements, decreases, and edits.</span>
+              </div>
+              <div id="workoutLogList" class="card-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Performance Summary</h3>
+                <button class="text-button" id="savePerformanceBtn">Save Snapshot</button>
+              </div>
+              <div id="performanceGrid" class="performance-grid compact"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="results">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2>Progress game board</h2>
+            </div>
+            <button class="primary-button" id="saveResultsBtn">Save Results</button>
+          </div>
+          <div id="resultsPage" class="results-page"></div>
+        </section>
+
+        <section class="page" id="milestones">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Milestones</p>
+              <h2>Crystal goal board</h2>
+            </div>
+            <button class="primary-button" id="saveMilestonesBtn">Save Milestones</button>
+          </div>
+          <div id="milestonesPage" class="milestones-page"></div>
+        </section>
+
+        <section class="page" id="settings">
+          <div class="page-bar">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h2>Simple app preferences</h2>
+            </div>
+            <button class="primary-button" id="saveSettingsBtn">Save Settings</button>
+          </div>
+          <article class="panel">
+            <form id="settingsForm" class="form-grid">
+              <label class="toggle-line">
+                <input type="checkbox" id="darkModeToggle">
+                <span>Dark purple mode</span>
+              </label>
+              <label>Preferred weight unit
+                <select id="weightUnit">
+                  <option value="lb">lb</option>
+                  <option value="kg">kg</option>
+                </select>
+              </label>
+              <label>Current workout day
+                <select id="currentWorkoutDay">
+                  <option value="auto">Auto by weekday</option>
+                  <option value="Push Day">Push Day</option>
+                  <option value="Pull Day">Pull Day</option>
+                  <option value="Leg Day">Leg Day</option>
+                  <option value="Core">Core</option>
+                  <option value="Rest / Prep">Rest / Prep</option>
+                </select>
+              </label>
+              <label>App title
+                <input type="text" id="appTitle" maxlength="24" placeholder="BE BETTER">
+              </label>
+            </form>
+            <p class="settings-note">Local-only for now. Future Firebase can replace the data functions without changing the UI logic.</p>
+            <div id="settingsToast" class="toast" role="status" aria-live="polite"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast global-toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=12"></script>
+  </body>
+</html>
